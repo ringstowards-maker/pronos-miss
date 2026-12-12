@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1030">
+<title>Pronos Miss France 2027</title>
+<style>
+:root{
+  --night:#070c26; --night2:#111a45; --night3:#1b2763;
+  --gold:#f1cf74; --gold2:#c99a3a; --gold3:#8a6420;
+  --ink:#f8f3e6; --muted:#aab2dc;
+  --ok:#35d08a; --bad:#ff5a6e; --mid:#f2a93b;
+  --r:18px;
+  --serif:"Didot","Bodoni 72","Bodoni MT","Playfair Display","Cormorant Garamond",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  min-height:100vh;color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px;line-height:1.4;
+  background:
+    radial-gradient(ellipse at 50% -10%, #2a3a8f 0%, transparent 55%),
+    radial-gradient(ellipse at 100% 100%, #2a1f5c 0%, transparent 50%),
+    linear-gradient(180deg,var(--night2),var(--night));
+  background-attachment:fixed;
+  touch-action:manipulation;
+  overflow-x:hidden;
+}
+/* Paillettes */
+body::before,body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+}
+body::before{
+  background-image:
+    radial-gradient(1.6px 1.6px at 20px 30px,#fff,transparent),
+    radial-gradient(1.2px 1.2px at 90px 140px,#ffe9a8,transparent),
+    radial-gradient(1.8px 1.8px at 160px 60px,#fff,transparent),
+    radial-gradient(1px 1px at 130px 180px,#ffd970,transparent),
+    radial-gradient(1.4px 1.4px at 50px 110px,#fff,transparent);
+  background-size:200px 200px;
+  animation:twinkle 3.2s ease-in-out infinite alternate;
+}
+body::after{
+  background-image:
+    radial-gradient(2px 2px at 40px 220px,#f1cf74,transparent),
+    radial-gradient(1.4px 1.4px at 230px 40px,#fff,transparent),
+    radial-gradient(2.2px 2.2px at 180px 260px,#ffe39a,transparent),
+    radial-gradient(1.2px 1.2px at 280px 160px,#fff,transparent);
+  background-size:310px 310px;
+  animation:twinkle 4.4s ease-in-out infinite alternate-reverse;
+}
+@keyframes twinkle{0%{opacity:.25}50%{opacity:.75}100%{opacity:.35}}
+
+#app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:12px 14px calc(30px + env(safe-area-inset-bottom))}
+
+.gold{
+  background:linear-gradient(100deg,var(--gold3) 0%,var(--gold) 25%,#fff6d6 45%,var(--gold) 60%,var(--gold2) 100%);
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 5s linear infinite;
+}
+@keyframes shine{0%{background-position:100% 0}100%{background-position:-120% 0}}
+
+header.top{text-align:center;padding:10px 0 6px}
+.crown{font-size:34px;color:var(--gold);text-shadow:0 0 18px rgba(241,207,116,.6);line-height:1}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,8.5vw,46px);margin:2px 0 0;letter-spacing:.5px}
+.sub{color:var(--muted);font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.clock{font-family:var(--serif);font-size:20px;color:var(--gold);margin-top:2px}
+
+.remind{
+  margin:10px auto 6px;max-width:520px;text-align:center;font-weight:700;
+  padding:10px 14px;border-radius:999px;
+  border:1.5px solid rgba(241,207,116,.6);
+  background:rgba(241,207,116,.1);color:var(--gold);
+}
+.remind.hot{animation:pulse 1.2s ease-in-out infinite;background:rgba(241,207,116,.22)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(241,207,116,.55)}50%{box-shadow:0 0 0 10px rgba(241,207,116,0)}}
+
+.status{
+  text-align:center;margin:8px 0 14px;padding:10px 12px;border-radius:14px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:16px
+}
+
+.card{
+  background:linear-gradient(180deg,rgba(27,39,99,.72),rgba(14,21,60,.78));
+  border:1px solid rgba(241,207,116,.28);
+  border-radius:var(--r);padding:16px;margin:14px 0;
+  box-shadow:0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter:blur(4px);
+}
+.card h2{font-family:var(--serif);font-size:24px;margin:0 0 10px;color:var(--gold);font-weight:700}
+.card h3{font-size:17px;margin:14px 0 8px;color:var(--gold);text-transform:uppercase;letter-spacing:.06em}
+.muted{color:var(--muted)}
+.help{color:var(--muted);margin:8px 2px 12px}
+.small{font-size:14px}
+
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.btn{
+  display:block;width:100%;min-height:58px;padding:14px 18px;border-radius:16px;
+  font-size:19px;font-weight:800;letter-spacing:.02em;color:#1a1300;
+  background:linear-gradient(180deg,#fff0bf 0%,var(--gold) 35%,var(--gold2) 100%);
+  box-shadow:0 6px 18px rgba(201,154,58,.35), inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .08s, filter .2s;
+}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{filter:grayscale(.9) brightness(.6);box-shadow:none;cursor:not-allowed}
+.btn.ghost{background:rgba(255,255,255,.07);color:var(--ink);border:1.5px solid rgba(241,207,116,.45);box-shadow:none}
+.btn.danger{background:linear-gradient(180deg,#ff8b98,#d63a52);color:#fff}
+.btn.big{font-size:21px;min-height:64px}
+.btn + .btn{margin-top:10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2 .btn + .btn{margin-top:0}
+
+.bar{display:flex;align-items:center;gap:10px;margin:4px 0 6px}
+.back{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.08);font-weight:700;min-height:48px}
+.who{font-size:18px;flex:1;text-align:right}
+.who b{color:var(--gold);font-family:var(--serif);font-size:22px}
+
+/* Formulaire ajout */
+form.add{display:flex;gap:10px}
+input[type=text]{
+  flex:1;min-width:0;min-height:58px;padding:12px 16px;border-radius:14px;
+  font-size:19px;color:var(--ink);background:rgba(0,0,0,.3);
+  border:1.5px solid rgba(241,207,116,.4);outline:none;
+}
+input[type=text]:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(241,207,116,.25)}
+form.add .btn{width:auto;flex:0 0 auto}
+
+/* Joueurs */
+.players{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.pl{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:14px 16px;min-height:68px;border-radius:16px;
+  background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);
+}
+.pl:active{background:rgba(241,207,116,.15)}
+.pl .av{
+  width:44px;height:44px;border-radius:50%;flex:0 0 44px;display:grid;place-items:center;
+  font-family:var(--serif);font-weight:700;font-size:22px;color:#1a1300;
+  background:linear-gradient(160deg,#fff0bf,var(--gold2));
+}
+.pl .nm{flex:1;font-size:21px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl .pts{font-family:var(--serif);font-size:24px;color:var(--gold);font-weight:700;white-space:nowrap}
+.pl .pts small{font-size:14px;color:var(--muted);font-family:system-ui,sans-serif}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
+.chip{font-size:13px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--muted);font-weight:700}
+.chip.ok{background:rgba(53,208,138,.18);color:#7ff0bb}
+.chip.wait{background:rgba(242,169,59,.16);color:#ffcd84}
+.chip.gold{background:rgba(241,207,116,.18);color:var(--gold)}
+
+/* Candidates */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:9px}
+.cand{
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  text-align:left;padding:12px 12px;min-height:72px;border-radius:14px;
+  background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.14);
+  transition:background .15s,border-color .15s,transform .08s;
+}
+.cand:active{transform:scale(.97)}
+.cand .reg{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--gold);font-weight:800;line-height:1.15}
+.cand .nm{font-size:16.5px;font-weight:600;margin-top:3px;line-height:1.2}
+.cand.sel{
+  background:linear-gradient(160deg,#fff3c9 0%,var(--gold) 40%,var(--gold2) 100%);
+  border-color:#fff3c9;color:#1a1300;box-shadow:0 4px 16px rgba(241,207,116,.35);
+}
+.cand.sel .reg{color:#5a3e05}
+.cand.dis{opacity:.4}
+.cand.placed{opacity:.55}
+.cand .badge{
+  position:absolute;top:-8px;right:-6px;min-width:30px;height:30px;padding:0 7px;border-radius:999px;
+  display:grid;place-items:center;font-size:14px;font-weight:900;
+  background:var(--night);color:var(--gold);border:2px solid var(--gold);
+}
+.cand.ok{border-color:var(--ok);background:rgba(53,208,138,.16)}
+.cand.bad{border-color:var(--bad);background:rgba(255,90,110,.14)}
+.cand.ok .reg{color:#8ff5c4}.cand.bad .reg{color:#ff9eab}
+
+.sticky{position:sticky;top:0;z-index:5;padding:10px 0 8px;background:linear-gradient(180deg,var(--night2) 70%,transparent)}
+.count{display:flex;align-items:baseline;justify-content:center;gap:8px;font-size:18px}
+.count b{font-family:var(--serif);font-size:40px;color:var(--gold);line-height:1}
+.count span{font-size:20px}
+.count.full b{color:var(--ok)}
+.prog{height:8px;border-radius:9px;background:rgba(255,255,255,.1);margin-top:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold),#fff3c9);border-radius:9px;transition:width .25s}
+
+.footbar{position:sticky;bottom:0;z-index:5;padding:12px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--night) 65%,transparent);margin-top:12px}
+
+/* Slots manche 2 */
+.slots{display:flex;flex-direction:column;gap:8px}
+.slot{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 14px;min-height:62px;
+  border-radius:14px;background:rgba(255,255,255,.05);border:1.5px dashed rgba(241,207,116,.4);
+}
+.slot.fill{border-style:solid;background:rgba(241,207,116,.12)}
+.slot.cur{border-color:#fff3c9;box-shadow:0 0 0 3px rgba(241,207,116,.3)}
+.slot .pl-n{flex:0 0 112px;font-weight:800;color:var(--gold);font-size:15px;text-transform:uppercase;letter-spacing:.03em}
+.slot .pl-n.miss{font-size:15px}
+.slot .v{flex:1;font-size:18px;font-weight:600}
+.slot .v .muted{font-weight:400;font-size:15px}
+.slot .x{color:var(--muted);font-size:20px}
+
+/* Résultats / détail */
+.res{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;margin:6px 0;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1)}
+.res.ok{border-color:var(--ok);background:rgba(53,208,138,.14)}
+.res.bad{border-color:var(--bad);background:rgba(255,90,110,.12)}
+.res.mid{border-color:var(--mid);background:rgba(242,169,59,.13)}
+.res .lab{flex:0 0 100px;font-size:13px;text-transform:uppercase;font-weight:800;color:var(--gold)}
+.res .v{flex:1;font-weight:600}
+.res .p{font-weight:900;font-family:var(--serif);font-size:18px}
+.res.ok .p{color:#7ff0bb}.res.bad .p{color:#ff9eab}.res.mid .p{color:#ffcd84}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.lock{padding:16px;text-align:center;border-radius:14px;background:rgba(0,0,0,.25);color:var(--muted);font-size:17px}
+
+.board{display:flex;flex-direction:column;gap:10px}
+.brow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12)}
+.brow.r1{border-color:var(--gold);background:linear-gradient(90deg,rgba(241,207,116,.22),rgba(241,207,116,.04))}
+.brow .rk{flex:0 0 42px;text-align:center;font-family:var(--serif);font-size:28px;font-weight:700;color:var(--gold)}
+.brow .mid{flex:1;min-width:0}
+.brow .nm{font-size:21px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brow .det{font-size:13.5px;color:var(--muted)}
+.brow .tot{font-family:var(--serif);font-size:34px;font-weight:700;color:var(--gold);line-height:1;text-align:right}
+.brow .tot small{display:block;font-size:12px;color:var(--muted);font-family:system-ui,sans-serif;text-align:right}
+
+.bigname{font-family:var(--serif);font-size:clamp(40px,13vw,72px);text-align:center;margin:18px 0 6px;line-height:1.05;word-break:break-word}
+.center{text-align:center}
+.phone{font-size:64px;text-align:center;margin-top:20px}
+
+.adminlink{display:block;margin:26px auto 0;padding:10px 16px;color:rgba(170,178,220,.55);font-size:14px;border-radius:10px}
+select{
+  width:100%;min-height:54px;padding:10px 12px;border-radius:12px;font-size:17px;color:var(--ink);
+  background:rgba(0,0,0,.35);border:1.5px solid rgba(241,207,116,.4);
+}
+select option{background:#111a45;color:#fff}
+.frow{display:flex;align-items:center;gap:10px;margin:8px 0}
+.frow label{flex:0 0 120px;font-weight:800;color:var(--gold);font-size:14px;text-transform:uppercase}
+.note{font-size:14px;color:#ffcd84;background:rgba(242,169,59,.1);border:1px solid rgba(242,169,59,.35);padding:9px 12px;border-radius:10px;margin:8px 0}
+.prow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.prow span{flex:1;font-size:18px;font-weight:600}
+.prow button{padding:10px 14px;border-radius:10px;background:rgba(255,90,110,.15);color:#ff9eab;font-weight:700}
+.warn{background:rgba(255,90,110,.15);border:1px solid var(--bad);padding:10px;border-radius:12px;font-size:14px;margin:10px 0}
+
+/* Modale */
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(3,6,20,.78);backdrop-filter:blur(3px)}
+.modal .box{width:100%;max-width:440px;background:linear-gradient(180deg,#1b2763,#0e153c);border:1.5px solid var(--gold);border-radius:20px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.modal h2{font-family:var(--serif);color:var(--gold);margin:0 0 8px;font-size:26px}
+.modal p{margin:0 0 16px;color:var(--ink)}
+
+/* Toast */
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);z-index:60;
+  background:#fff6d8;color:#1a1300;font-weight:800;padding:13px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.45);
+  opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;max-width:92vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* Révélation */
+.reveal{
+  position:fixed;inset:0;z-index:40;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px 14px calc(20px + env(safe-area-inset-bottom));text-align:center;cursor:pointer;user-select:none;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(241,207,116,.22), transparent 60%),
+    radial-gradient(ellipse at 50% 120%, #2a3a8f, transparent 60%),
+    linear-gradient(180deg,#0c1338,#04071a);
+}
+.reveal canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.rv-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:5;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.1);font-size:22px;color:var(--ink)}
+.reveal h2{font-family:var(--serif);font-size:clamp(30px,9vw,52px);margin:0 0 4px}
+.rv-sub{color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:14px;margin-bottom:18px}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;width:100%;max-width:560px;margin-top:10px;position:relative;z-index:2}
+.pcol{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+.pwho{min-height:96px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:8px;width:100%}
+.pwho .md{font-size:38px;line-height:1}
+.pwho .n{font-family:var(--serif);font-weight:700;font-size:clamp(20px,6vw,30px);line-height:1.1;word-break:break-word;margin-top:4px}
+.pwho .s{color:var(--gold);font-weight:800;font-size:16px}
+.pwho .q{font-family:var(--serif);font-size:54px;color:rgba(241,207,116,.5);animation:twinkle 1.4s infinite alternate}
+.pblock{
+  width:100%;border-radius:14px 14px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;
+  font-family:var(--serif);font-size:44px;font-weight:700;color:#1a1300;
+  background:linear-gradient(180deg,#fff0bf,var(--gold) 30%,var(--gold2) 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 10px 30px rgba(241,207,116,.25);
+}
+.pcol.p1 .pblock{height:170px}
+.pcol.p2 .pblock{height:120px;filter:saturate(.35) brightness(1.05)}
+.pcol.p3 .pblock{height:85px;filter:sepia(.4) hue-rotate(-12deg) saturate(.9) brightness(.85)}
+.pop{animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{0%{transform:scale(.2) translateY(30px);opacity:0}100%{transform:scale(1) translateY(0);opacity:1}}
+.rv-msg{margin-top:22px;font-size:19px;color:var(--ink);opacity:.9;position:relative;z-index:2;animation:twinkle 1.6s infinite alternate}
+.winner{position:relative;z-index:4;margin-top:20px}
+.winner .t{text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-size:15px}
+.winner .w{font-family:var(--serif);font-size:clamp(40px,13vw,80px);font-weight:700;line-height:1.05;word-break:break-word}
+.winner .mf{margin-top:10px;color:var(--ink);font-size:17px}
+.winner .mf b{color:var(--gold)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- Données ---------- */
+var CANDS = [
+  ["Alsace","Chiara Blazevic"],["Aquitaine","Solène Videau"],["Auvergne","Lina Berthelier"],
+  ["Bourgogne","Ilona Perrot"],["Bretagne","Margot Ferré-Bernard"],["Centre-Val de Loire","Justine Bourrelier"],
+  ["Champagne-Ardenne","Céline Leduc"],["Corse","Satine Nomary"],["Côte d'Azur","May Haoues"],
+  ["Franche-Comté","Emma Ninot"],["Guadeloupe","Julia Désirée"],["Guyane","Sandra Justine"],
+  ["Île-de-France","Camilla Alash"],["Languedoc","Candice Gauch"],["Limousin","Élise Escuriol"],
+  ["Lorraine","Léane Froment"],["Martinique","Maureen Lucea-Merlin"],["Mayotte","Emma Saïd Issouf"],
+  ["Midi-Pyrénées","Carla Rachaïl"],["Nord-Pas-de-Calais","Shana Mendes"],["Normandie","Pauline Gourlez"],
+  ["Nouvelle-Calédonie","Lana Prost"],["Pays de la Loire","Maëlle Hamon"],["Picardie","Marie Villez"],
+  ["Poitou-Charentes","Mandy Goudal"],["Provence","Ophélie Vitalbo"],["Réunion","Laëtitia Roguet"],
+  ["Rhône-Alpes","Julia Grid-Costantino"],["Roussillon","Juliette Gauthier"],
+  ["Saint-Martin et Saint-Barthélemy","Naïla Parotte"],["Tahiti","Leia Diard"]
+].map(function(c,i){return {id:i,region:c[0],name:c[1]};});
+var PLACES = ["Miss France 2027","1re dauphine","2e dauphine","3e dauphine","4e dauphine"];
+var PLACES_SHORT = ["👑","1re","2e","3e","4e"];
+var API = "/api/state";
+
+/* ---------- Stockage local (identité + brouillons) ---------- */
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} }
+function lsJson(k){ try{ return JSON.parse(lsGet(k)||"null"); }catch(e){ return null; } }
+
+var TOKEN = lsGet("mf27-token") || "";
+var ADMIN = lsGet("mf27-admin") || "";
+
+/* ---------- État ---------- */
+var G = null, PL = [], ME = null;           // reçu du serveur
+var lastJson = "";
+var UI = {view:"loading", pid:null, slot:0, from:"home", confirm:null, justRevealed:-1,
+          lastView:null, loginErr:false, err:null, offline:false, revealDismissed:false,
+          busy:false, pendingRender:false, seenReveal:-1};
+var draft = {r1:null, r2:null};
+
+/* ---------- Utilitaires ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function cName(id){var c = CANDS[id]; return c ? c.name : "?";}
+function cReg(id){var c = CANDS[id]; return c ? c.region : "";}
+function player(id){for(var i=0;i<PL.length;i++) if(PL[i].id===id) return PL[i]; return null;}
+function r1Open(){return G && !G.r1Locked;}
+function top12Full(){return G && G.top12.length === 12;}
+function r2Open(){return G && G.r1Locked && top12Full() && !G.r2Locked;}
+function finalComplete(){return G && G.final.every(function(x){return x !== null && x !== undefined;});}
+function isAdmin(){return !!ADMIN;}
+function r1Complete(r1){return !!r1 && Array.isArray(r1.picks) && r1.picks.length === 12 && r1.miss !== null && r1.picks.indexOf(r1.miss) >= 0;}
+function r2Complete(r2){
+  if(!r2 || !top12Full()) return false;
+  var r = r2.rank || [], seen = {};
+  if(r.length !== 5) return false;
+  for(var i=0;i<5;i++){ var id = r[i]; if(id === null || seen[id] || G.top12.indexOf(id) < 0) return false; seen[id] = 1; }
+  return true;
+}
+var toastT;
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastT); toastT = setTimeout(function(){t.classList.remove("on");}, 2600);
+}
+function hhmm(){var d = new Date(); return d.getHours()+"h"+String(d.getMinutes()).padStart(2,"0");}
+function isHot(){var d = new Date(); var m = d.getHours()*60+d.getMinutes(); return m >= 21*60+20 && m < 23*60+59;}
+
+/* ---------- Réseau ---------- */
+function api(body){
+  var opt = body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {method:"GET"};
+  var url = body ? API : API + "?token=" + encodeURIComponent(TOKEN) + "&_=" + Date.now();
+  return fetch(url, opt).then(function(r){
+    return r.json().catch(function(){ return {error:"BAD", message:"Réponse illisible du serveur ("+r.status+")"}; })
+      .then(function(j){ if(!r.ok || j.error){ var e = new Error(j.message || "Erreur"); e.code = j.error || ("HTTP"+r.status); throw e; } return j; });
+  });
+}
+function post(body){
+  if(TOKEN && !body.token) body.token = TOKEN;
+  return api(body).then(function(d){ UI.offline = false; apply(d); return d; });
+}
+
+var pollT = null;
+function refresh(){
+  clearTimeout(pollT);
+  return api(null).then(function(d){ UI.offline = false; UI.err = null; apply(d); })
+    .catch(function(e){
+      if(e.code === "NO_DB"){ UI.err = e.message; UI.view = "error"; render(); }
+      else { if(!UI.offline){ UI.offline = true; if(G) softRender(); } if(!G){ UI.err = "Impossible de joindre le serveur. Vérifie ta connexion."; UI.view = "error"; render(); } }
+    })
+    .then(function(){ schedule(); });
+}
+function schedule(){
+  clearTimeout(pollT);
+  var ms = (G && G.reveal >= 0) ? 1500 : 4000;
+  if(document.visibilityState === "hidden") ms = 15000;
+  pollT = setTimeout(refresh, ms);
+}
+document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "visible"){ refresh(); wake(); } });
+
+function apply(d){
+  var prevReveal = G ? G.reveal : -1;
+  G = d.game; PL = d.players || []; ME = d.me || null;
+  if(TOKEN && !ME){ TOKEN = ""; lsSet("mf27-token", null); toast("Ton joueur n'existe plus, rejoins la partie"); }
+  if(UI.view === "loading" || UI.view === "error"){ UI.view = "home"; }
+  // Révélation synchronisée
+  if(G.reveal >= 0){
+    if(G.reveal !== prevReveal){
+      if(G.reveal > prevReveal && prevReveal >= 0){
+        var steps = revealSteps();
+        UI.justRevealed = steps[G.reveal-1];
+        if(G.reveal >= steps.length) Confetti.startSoon(); else Confetti.smallSoon();
+      } else if(G.reveal === 0){ UI.revealDismissed = false; UI.justRevealed = -1; }
+      else { // on arrive en cours de route
+        UI.justRevealed = -1;
+        if(G.reveal >= revealSteps().length) Confetti.startSoon();
+      }
+    }
+    if(!UI.revealDismissed && UI.view !== "reveal" && ["r1","r2"].indexOf(UI.view) < 0){ UI.view = "reveal"; }
+  } else if(UI.view === "reveal"){ UI.view = "home"; Confetti.stop(); }
+  // les vues d'édition se ferment si la manche vient d'être verrouillée
+  if(UI.view === "r1" && !r1Open()){ toast("Manche 1 verrouillée 🔒"); UI.view = "home"; }
+  if(UI.view === "r2" && !r2Open()){ toast("Manche 2 verrouillée 🔒"); UI.view = "home"; }
+  if(!ME && ["r1","r2"].indexOf(UI.view) >= 0) UI.view = "home";
+  var js = JSON.stringify(d) + UI.view;
+  if(js !== lastJson || UI.view !== UI.lastView){ lastJson = js; softRender(); }
+}
+function softRender(){
+  var a = document.activeElement;
+  if(a && (a.tagName === "INPUT" || a.tagName === "SELECT") && UI.view === UI.lastView){ UI.pendingRender = true; return; }
+  render();
+}
+document.addEventListener("focusout", function(){ setTimeout(function(){ if(UI.pendingRender){ UI.pendingRender = false; softRender(); } }, 50); });
+
+/* ---------- Barème ---------- */
+function score(p){
+  var t12 = G.top12, fin = G.final, winner = fin[0];
+  var r1 = p.r1, r2 = p.r2;
+  var s = {r1:0, r2:0, total:0, found:0, r1miss:false, exact:0, r2miss:false, r1ok:r1Complete(r1), r2ok:r2Complete(r2)};
+  if(s.r1ok){
+    s.found = r1.picks.filter(function(id){return t12.indexOf(id) >= 0;}).length;
+    s.r1miss = winner !== null && r1.miss === winner;
+    s.r1 = s.found + (s.r1miss ? 5 : 0);
+  }
+  if(s.r2ok){
+    for(var i=0;i<5;i++){
+      var id = r2.rank[i];
+      if(fin.indexOf(id) >= 0) s.r2 += 1;
+      if(fin[i] === id){ s.r2 += 2; s.exact++; }
+    }
+    if(winner !== null && r2.rank[0] === winner){ s.r2 += 3; s.r2miss = true; }
+  }
+  s.total = s.r1 + s.r2;
+  return s;
+}
+function ranking(){
+  var rows = PL.map(function(p){return {p:p, s:score(p)};});
+  rows.sort(function(a,b){
+    return (b.s.total - a.s.total) || ((b.s.r1miss?1:0) - (a.s.r1miss?1:0)) || (b.s.exact - a.s.exact) || a.p.name.localeCompare(b.p.name,"fr");
+  });
+  rows.forEach(function(r,i){
+    var prev = rows[i-1];
+    if(prev && prev.s.total === r.s.total && prev.s.r1miss === r.s.r1miss && prev.s.exact === r.s.exact) r.rank = prev.rank;
+    else r.rank = i+1;
+  });
+  return rows;
+}
+function revealSteps(){ var n = PL.length; return [2,1,0].filter(function(i){return i < n;}); }
+
+/* ---------- Composants ---------- */
+function candCard(c, o){
+  o = o || {};
+  return '<button class="cand '+(o.sel?'sel ':'')+(o.cls||'')+'" data-a="'+o.action+'" data-id="'+c.id+'">'
+    + (o.badge ? '<span class="badge">'+o.badge+'</span>' : '')
+    + '<span class="reg">'+esc(c.region)+'</span><span class="nm">'+esc(c.name)+'</span></button>';
+}
+function header(){
+  var h = '<header class="top"><div class="crown">♛</div><h1 class="gold">Miss France 2027</h1>'
+    + '<div class="sub">Les pronos de la soirée · TF1 21h10</div>'
+    + '<div class="clock" id="clock">'+hhmm()+'</div></header>';
+  if(!G.r1Locked) h += '<div id="remind" class="remind '+(isHot()?'hot':'')+'">⏰ Manche 1 à verrouiller vers 21h30</div>';
+  else if(!G.r2Locked) h += '<div class="remind">⏰ Manche 2 à verrouiller avant l\'annonce du top 5</div>';
+  h += '<div class="status">'+statusText()+'</div>';
+  if(UI.offline) h += '<div class="warn">📡 Connexion perdue… nouvelle tentative automatique.</div>';
+  return h;
+}
+function statusText(){
+  if(r1Open()) return '🟢 <b>Manche 1 ouverte</b> · 12 demi-finalistes + ta Miss France';
+  if(!top12Full()) return '🔒 Manche 1 verrouillée · en attente du vrai top 12';
+  if(r2Open()) return '🟢 <b>Manche 2 ouverte</b> · classe ton top 5 parmi les 12';
+  if(!finalComplete()) return '🔒 Manche 2 verrouillée · en attente du classement final';
+  return '👑 Miss France 2027 : <b>'+esc(cName(G.final[0]))+'</b> ('+esc(cReg(G.final[0]))+')';
+}
+function playersList(rows){
+  var byId = {}; rows.forEach(function(r){byId[r.p.id] = r;});
+  var h = '<div class="players">';
+  PL.forEach(function(p){
+    var s = byId[p.id].s, chips = '';
+    chips += p.r1done ? '<span class="chip ok">M1 ✓</span>' : (r1Open() ? '<span class="chip wait">M1 en cours</span>' : '<span class="chip">M1 ✗</span>');
+    if(top12Full()) chips += p.r2done ? '<span class="chip ok">M2 ✓</span>' : (r2Open() ? '<span class="chip wait">M2 en cours</span>' : '<span class="chip">M2 ✗</span>');
+    var mine = ME && ME.id === p.id;
+    h += '<button class="pl" data-a="detail" data-id="'+esc(p.id)+'" '+(mine?'style="border-color:var(--gold)"':'')+'><span class="av">'+esc(p.name.charAt(0).toUpperCase())+'</span>'
+      + '<span style="flex:1;min-width:0"><span class="nm" style="display:block">'+esc(p.name)+(mine?' <small class="muted">(toi)</small>':'')+'</span><span class="chips">'+chips+'</span></span>'
+      + '<span class="pts">'+s.total+' <small>pts</small></span></button>';
+  });
+  return h + '</div>';
+}
+
+/* ---------- Vues ---------- */
+function viewLoading(){
+  return '<header class="top"><div class="crown">♛</div><h1 class="gold">Miss France 2027</h1></header><p class="center muted" style="margin-top:40px">Connexion… ✨</p>';
+}
+function viewError(){
+  return '<header class="top"><div class="crown">♛</div><h1 class="gold">Miss France 2027</h1></header>'
+    + '<section class="card"><h2>Oups</h2><p>'+esc(UI.err||"Erreur")+'</p><button class="btn" data-a="retry">Réessayer</button></section>';
+}
+
+function viewJoin(){
+  var h = header();
+  h += '<section class="card"><h2>Rejoindre la partie</h2>'
+    + '<p class="muted">Entre ton prénom pour faire tes pronos sur ce téléphone.</p>'
+    + '<form class="add" id="joinForm" autocomplete="off"><input type="text" id="newName" placeholder="Ton prénom" maxlength="20" enterkeyhint="go"><button class="btn" type="submit">C\'est parti</button></form>'
+    + '</section>';
+  if(PL.length){
+    h += '<section class="card"><h2>Déjà là ('+PL.length+')</h2>'+playersList(ranking())+'</section>';
+  }
+  h += '<button class="adminlink" data-a="admin">⚙︎ Animateur</button>';
+  return h;
+}
+
+function viewHome(){
+  if(!ME) return viewJoin();
+  var h = header();
+  var r1ok = r1Complete(ME.r1), r2ok = r2Complete(ME.r2);
+  h += '<section class="card"><h2>Salut '+esc(ME.name)+' 👋</h2>';
+  // Manche 1
+  h += '<h3>Manche 1</h3>';
+  if(r1Open()){
+    h += r1ok ? '<p class="muted small">✓ Tes pronos sont enregistrés. Tu peux les modifier jusqu\'au verrouillage.</p><button class="btn ghost" data-a="editR1">Modifier mes pronos</button>'
+              : '<button class="btn big" data-a="editR1">Faire mes pronos ✨</button>';
+  } else {
+    h += '<p>'+(r1ok?'🔒 Verrouillée · tes pronos sont pris en compte ✓':'🔒 Verrouillée · pas de pronos complets (0 pt)')+'</p>';
+  }
+  // Manche 2
+  h += '<h3>Manche 2</h3>';
+  if(!G.r1Locked || !top12Full()) h += '<p class="muted">Ouvrira après l\'annonce du top 12.</p>';
+  else if(r2Open()){
+    h += r2ok ? '<p class="muted small">✓ Ton top 5 est enregistré. Modifiable jusqu\'au verrouillage.</p><button class="btn ghost" data-a="editR2">Modifier mon top 5</button>'
+              : '<button class="btn big" data-a="editR2">Classer mon top 5 👑</button>';
+  } else h += '<p>'+(r2ok?'🔒 Verrouillée · ton top 5 est pris en compte ✓':'🔒 Verrouillée · pas de top 5 complet (0 pt)')+'</p>';
+  h += '</section>';
+
+  var rows = ranking();
+  h += '<section class="card"><h2>Les joueurs ('+PL.length+')</h2>'
+    + '<p class="help">'+((r1Open()||r2Open())?'Les pronos des autres sont cachés jusqu\'au verrouillage 🤫':'Touche un joueur pour voir ses pronos.')+'</p>'
+    + playersList(rows)+'</section>';
+  h += '<button class="btn ghost big" data-a="board">🏆 Classement</button>';
+  if(G.reveal >= 0) h += '<button class="btn big" data-a="openReveal" style="margin-top:10px">✨ Revoir la révélation ✨</button>';
+  h += '<button class="adminlink" data-a="admin">⚙︎ Animateur</button>';
+  h += '<button class="adminlink" data-a="switchPlayer" style="margin-top:0">Ce n\'est pas toi ? Changer de joueur</button>';
+  return h;
+}
+
+function viewR1(){
+  var d = draft.r1, n = d.picks.length;
+  var h = '<div class="bar"><button class="back" data-a="home">← Retour</button><div class="who">Manche 1 · <b>'+esc(ME.name)+'</b></div></div>';
+  h += '<div class="sticky"><div class="count '+(n===12?'full':'')+'"><span><b>'+n+'</b>/12</span> demi-finalistes</div><div class="prog"><i style="width:'+(n/12*100)+'%"></i></div></div>';
+  h += '<p class="help">Coche exactement <b>12 candidates</b> pour le top 12 (sans ordre), puis désigne ta future Miss France parmi elles.</p>';
+  h += '<div class="grid">'+CANDS.map(function(c){
+    return candCard(c,{sel:d.picks.indexOf(c.id)>=0, action:"r1pick", badge:d.miss===c.id?'👑':''});
+  }).join('')+'</div>';
+  h += '<section class="card"><h2>👑 Ta future Miss France</h2>';
+  if(n < 12) h += '<p class="muted">Choisis d\'abord tes 12 demi-finalistes (encore '+(12-n)+').</p>';
+  else h += '<div class="grid">'+d.picks.slice().sort(function(a,b){return a-b;}).map(function(id){
+    return candCard(CANDS[id],{sel:d.miss===id, action:"r1miss", badge:d.miss===id?'👑':''});
+  }).join('')+'</div>';
+  h += '</section>';
+  var ok = r1Complete(d);
+  var label = UI.busy ? 'Envoi…' : (n < 12 ? 'Encore '+(12-n)+' à cocher' : (d.miss === null ? 'Choisis ta Miss France 👑' : '✓ Valider mes pronos'));
+  h += '<div class="footbar"><button class="btn big" data-a="validate" '+(ok&&!UI.busy?'':'disabled')+'>'+label+'</button></div>';
+  return h;
+}
+
+function firstEmpty(r){for(var i=0;i<5;i++) if(r[i]===null) return i; return -1;}
+function viewR2(){
+  var r = draft.r2.rank;
+  for(var i=0;i<5;i++) if(r[i] !== null && G.top12.indexOf(r[i]) < 0) r[i] = null;
+  if(UI.slot === null || UI.slot < 0 || UI.slot > 4) UI.slot = firstEmpty(r);
+  var filled = r.filter(function(x){return x !== null;}).length;
+  var h = '<div class="bar"><button class="back" data-a="home">← Retour</button><div class="who">Manche 2 · <b>'+esc(ME.name)+'</b></div></div>';
+  h += '<div class="sticky"><div class="count '+(filled===5?'full':'')+'"><span><b>'+filled+'</b>/5</span> places</div><div class="prog"><i style="width:'+(filled/5*100)+'%"></i></div></div>';
+  h += '<p class="help">Touche une place, puis une candidate. Touche une place déjà remplie pour la vider.</p>';
+  h += '<div class="slots">';
+  for(var k=0;k<5;k++){
+    var id = r[k];
+    h += '<button class="slot '+(id!==null?'fill ':'')+(UI.slot===k?'cur':'')+'" data-a="slot" data-i="'+k+'">'
+      + '<span class="pl-n">'+(k===0?'👑 Miss France':PLACES[k])+'</span>'
+      + '<span class="v">'+(id!==null ? esc(cName(id))+' <span class="muted">· '+esc(cReg(id))+'</span>' : '<span class="muted">'+(UI.slot===k?'← choisis ci-dessous':'—')+'</span>')+'</span>'
+      + (id!==null ? '<span class="x">✕</span>' : '')+'</button>';
+  }
+  h += '</div>';
+  h += '<h3 style="color:var(--gold);margin:18px 2px 8px;text-transform:uppercase;letter-spacing:.06em;font-size:15px">Les 12 demi-finalistes</h3>';
+  h += '<div class="grid">'+G.top12.slice().sort(function(a,b){return a-b;}).map(function(id){
+    var pos = r.indexOf(id);
+    return candCard(CANDS[id],{action:"r2pick", sel:pos>=0, badge:pos>=0?PLACES_SHORT[pos]:''});
+  }).join('')+'</div>';
+  var ok = r2Complete(draft.r2);
+  h += '<div class="footbar"><button class="btn big" data-a="validate" '+(ok&&!UI.busy?'':'disabled')+'>'+(UI.busy?'Envoi…':(ok?'✓ Valider mon top 5':'Encore '+(5-filled)+' place'+(5-filled>1?'s':'')+' à remplir'))+'</button></div>';
+  return h;
+}
+
+function viewBoard(){
+  var rows = ranking();
+  var h = '<div class="bar"><button class="back" data-a="home">← Accueil</button><div class="who"><b>Classement</b></div></div>';
+  h += '<div class="status">'+statusText()+'</div>';
+  if(!rows.length) h += '<p class="help center">Aucun joueur pour l\'instant.</p>';
+  h += '<div class="board">';
+  var medals = {1:'🥇',2:'🥈',3:'🥉'};
+  rows.forEach(function(row){
+    var s = row.s, det = [];
+    det.push('M1 : '+s.r1+' pt'+(s.r1>1?'s':'')+(s.r1ok ? ' ('+s.found+'/12'+(s.r1miss?' +5 👑':'')+')' : (G.r1Locked?' (incomplet)':'')));
+    if(top12Full()) det.push('M2 : '+s.r2+' pt'+(s.r2>1?'s':'')+(s.r2ok ? (s.exact?' · 🎯 '+s.exact+' exacte'+(s.exact>1?'s':''):'') + (s.r2miss?' · 👑 +3':'') : (G.r2Locked?' (incomplet)':'')));
+    h += '<button class="brow '+(row.rank===1&&s.total>0?'r1':'')+'" data-a="detail" data-id="'+esc(row.p.id)+'">'
+      + '<span class="rk">'+(medals[row.rank]||row.rank)+'</span>'
+      + '<span class="mid"><span class="nm" style="display:block">'+esc(row.p.name)+'</span><span class="det">'+det.join('<br>')+'</span></span>'
+      + '<span class="tot">'+s.total+'<small>pts</small></span></button>';
+  });
+  h += '</div>';
+  h += '<section class="card small muted"><b style="color:var(--gold)">Barème</b><br>'
+    + 'M1 : 1 pt par demi-finaliste trouvée, +5 si ta Miss France est élue.<br>'
+    + 'M2 : 1 pt par candidate dans le vrai top 5, +2 à la place exacte, +3 si la Miss France est trouvée.<br>'
+    + 'Égalité : d\'abord celui qui avait trouvé la gagnante en manche 1, puis le plus de places exactes en manche 2.</section>';
+  return h;
+}
+
+function viewDetail(){
+  var p = player(UI.pid); if(!p){ UI.view = "board"; return viewBoard(); }
+  var s = score(p);
+  var h = '<div class="bar"><button class="back" data-a="'+(UI.from==="board"?"board":"home")+'">← Retour</button><div class="who"><b>'+esc(p.name)+'</b></div></div>';
+  h += '<div class="card center"><div class="muted small" style="text-transform:uppercase;letter-spacing:.1em">Total</div>'
+    + '<div class="gold" style="font-family:var(--serif);font-size:58px;font-weight:700;line-height:1.1">'+s.total+' pts</div>'
+    + '<div class="chips" style="justify-content:center;margin-top:6px"><span class="chip gold">Manche 1 : '+s.r1+'</span><span class="chip gold">Manche 2 : '+s.r2+'</span></div></div>';
+
+  h += '<section class="card"><h2>Manche 1</h2>';
+  if(!G.r1Locked){
+    h += '<div class="lock">🔒 Pronos cachés tant que la manche 1 est ouverte'+(p.r1done?'<br><span class="chip ok" style="display:inline-block;margin-top:8px">Pronos validés ✓</span>':'')+'</div>';
+  } else if(!p.r1 || !p.r1.picks || !p.r1.picks.length){
+    h += '<div class="lock">Aucun prono en manche 1 (0 pt)</div>';
+  } else {
+    var known = top12Full();
+    h += '<p class="muted small">Demi-finalistes'+(known && s.r1ok ? ' · <b style="color:var(--ink)">'+s.found+'/12 trouvées = '+s.found+' pt'+(s.found>1?'s':'')+'</b>' : '')+'</p>';
+    h += '<div class="grid">'+p.r1.picks.slice().sort(function(a,b){return a-b;}).map(function(id){
+      var cls = known ? (G.top12.indexOf(id)>=0 ? 'ok' : 'bad') : '';
+      return candCard(CANDS[id],{action:"none", cls:cls, badge:p.r1.miss===id?'👑':''});
+    }).join('')+'</div>';
+    if(p.r1.miss !== null){
+      var w = G.final[0], mcls = w===null ? '' : (p.r1.miss===w ? 'ok':'bad');
+      h += '<div class="res '+mcls+'" style="margin-top:12px"><span class="lab">Miss France</span><span class="v">👑 '+esc(cName(p.r1.miss))+'</span><span class="p">'+(w===null?'':(p.r1.miss===w?'+5':'0'))+'</span></div>';
+    }
+  }
+  h += '</section>';
+
+  h += '<section class="card"><h2>Manche 2</h2>';
+  if(!top12Full() || !G.r1Locked){
+    h += '<div class="lock">La manche 2 n\'est pas encore ouverte</div>';
+  } else if(!G.r2Locked){
+    h += '<div class="lock">🔒 Pronos cachés tant que la manche 2 est ouverte'+(p.r2done?'<br><span class="chip ok" style="display:inline-block;margin-top:8px">Top 5 validé ✓</span>':'')+'</div>';
+  } else if(!s.r2ok){
+    h += '<div class="lock">Top 5 incomplet au verrouillage (0 pt)</div>';
+  } else {
+    var fin = G.final, fc = finalComplete();
+    for(var i=0;i<5;i++){
+      var id = p.r2.rank[i], pts = 0, cls = '';
+      if(fin[i] === id){ cls = 'ok'; pts = 3; }
+      else if(fin.indexOf(id) >= 0){ cls = 'mid'; pts = 1; }
+      else if(fc){ cls = 'bad'; }
+      if(i===0 && fin[0]===id) pts += 3;
+      var known2 = cls !== '' || fc;
+      h += '<div class="res '+cls+'"><span class="lab">'+PLACES[i]+'</span><span class="v">'+esc(cName(id))+'</span><span class="p">'+(known2?(pts?'+'+pts:'0'):'')+'</span></div>';
+    }
+    h += '<div class="legend"><span><i style="background:var(--ok)"></i>Place exacte</span><span><i style="background:var(--mid)"></i>Dans le top 5, mal placée</span><span><i style="background:var(--bad)"></i>Ratée</span></div>';
+  }
+  h += '</section>';
+  return h;
+}
+
+function viewAdminLogin(){
+  return '<div class="bar"><button class="back" data-a="home">← Accueil</button><div class="who"><b>Animateur</b></div></div>'
+    + '<section class="card '+(UI.loginErr?'shake':'')+'"><h2>Mode animateur</h2><p class="muted">Entre le code animateur.</p>'
+    + '<form id="loginForm" autocomplete="off" class="add"><input type="text" id="code" placeholder="Code" autocapitalize="characters" autocorrect="off" spellcheck="false"><button class="btn" type="submit">OK</button></form>'
+    + (UI.loginErr?'<p style="color:#ff9eab;margin:10px 0 0;font-weight:700">Code incorrect</p>':'')+'</section>';
+}
+
+function viewAdmin(){
+  var nValid1 = PL.filter(function(p){return p.r1done;}).length, nValid2 = PL.filter(function(p){return p.r2done;}).length, np = PL.length;
+  var h = '<div class="bar"><button class="back" data-a="home">← Accueil</button><div class="who"><b>Animateur</b></div></div>';
+  h += '<div class="status">'+statusText()+'</div>';
+  h += '<section class="card small"><b style="color:var(--gold)">Lien à partager</b><br><span style="word-break:break-all">'+esc(location.origin + location.pathname)+'</span>'
+    + (navigator.share ? '<button class="btn ghost" data-a="share" style="margin-top:10px">📤 Partager le lien</button>' : '')+'</section>';
+
+  h += '<section class="card"><h2>1 · Manche 1</h2>'
+    + '<p>'+(G.r1Locked?'🔒 <b>Verrouillée</b>':'🟢 <b>Ouverte</b>')+' · '+nValid1+'/'+np+' joueur'+(np>1?'s':'')+' ont validé</p>'
+    + '<p class="muted small">À verrouiller vers 21h30, après la présentation des candidates et avant l\'annonce du top 12.</p>'
+    + (G.r1Locked ? '<button class="btn ghost" data-a="unlock1">🔓 Déverrouiller la manche 1</button>' : '<button class="btn" data-a="lock1">🔒 Verrouiller la manche 1</button>')
+    + '</section>';
+
+  h += '<section class="card"><h2>2 · Le vrai top 12</h2>';
+  if(!G.r1Locked){
+    h += '<div class="note">Verrouille d\'abord la manche 1 pour saisir le top 12.</div>';
+  } else {
+    h += '<div class="count '+(top12Full()?'full':'')+'" style="margin-bottom:10px"><span><b>'+G.top12.length+'</b>/12</span> cochées</div>';
+    h += '<p class="muted small">Dès que les 12 sont cochées, la manche 2 s\'ouvre sur tous les téléphones.</p>';
+    h += '<div class="grid">'+CANDS.map(function(c){return candCard(c,{sel:G.top12.indexOf(c.id)>=0, action:"t12"});}).join('')+'</div>';
+    if(G.r2Locked) h += '<div class="note">Attention : modifier le top 12 maintenant change les scores.</div>';
+  }
+  h += '</section>';
+
+  h += '<section class="card"><h2>3 · Manche 2</h2>';
+  if(!top12Full() || !G.r1Locked){
+    h += '<p class="muted">Fermée : en attente du top 12 complet.</p>';
+  } else {
+    h += '<p>'+(G.r2Locked?'🔒 <b>Verrouillée</b>':'🟢 <b>Ouverte</b>')+' · '+nValid2+'/'+np+' joueur'+(np>1?'s':'')+' ont validé</p>'
+      + '<p class="muted small">À verrouiller avant l\'annonce du top 5.</p>'
+      + (G.r2Locked ? '<button class="btn ghost" data-a="unlock2">🔓 Déverrouiller la manche 2</button>' : '<button class="btn" data-a="lock2">🔒 Verrouiller la manche 2</button>');
+  }
+  h += '</section>';
+
+  h += '<section class="card"><h2>4 · Classement final</h2>';
+  if(!G.r2Locked){
+    h += '<div class="note">Verrouille d\'abord la manche 2 pour saisir le classement final.</div>';
+  } else {
+    var opts = G.top12.slice().sort(function(a,b){return a-b;});
+    for(var i=0;i<5;i++){
+      h += '<div class="frow"><label>'+PLACES[i]+'</label><select data-a="final" data-i="'+i+'"><option value="">— choisir —</option>';
+      opts.forEach(function(id){
+        var used = G.final.indexOf(id), dis = used>=0 && used!==i;
+        h += '<option value="'+id+'" '+(G.final[i]===id?'selected':'')+' '+(dis?'disabled':'')+'>'+esc(cName(id))+' ('+esc(cReg(id))+')'+(dis?' · déjà '+PLACES_SHORT[used]:'')+'</option>';
+      });
+      h += '</select></div>';
+    }
+    h += '<p class="muted small">Le classement des joueurs se met à jour sur tous les téléphones à chaque saisie.</p>';
+    if(finalComplete()) h += '<button class="btn big" data-a="startReveal" style="margin-top:8px">✨ Lancer la révélation sur tous les écrans ✨</button>'
+      + (G.reveal >= 0 ? '<button class="btn ghost" data-a="stopReveal">Arrêter la révélation (tout le monde)</button>' : '');
+  }
+  h += '</section>';
+
+  h += '<button class="btn ghost" data-a="board">🏆 Voir le classement</button>';
+
+  h += '<section class="card"><h2>Joueurs</h2>';
+  if(!np) h += '<p class="muted">Aucun joueur.</p>';
+  PL.forEach(function(p){
+    h += '<div class="prow"><span>'+esc(p.name)+'</span>'
+      + '<button data-a="claim" data-id="'+esc(p.id)+'" style="background:rgba(241,207,116,.15);color:var(--gold)">Sur ce tél.</button>'
+      + '<button data-a="delPlayer" data-id="'+esc(p.id)+'">Supprimer</button></div>';
+  });
+  h += '<p class="muted small" style="margin-top:10px">« Sur ce tél. » : si quelqu\'un a perdu son accès (téléphone changé, cache vidé), ouvre l\'appli sur son téléphone, passe en animateur et touche son nom.</p>';
+  h += '</section>';
+
+  h += '<section class="card"><h2>Réinitialiser</h2><button class="btn danger" data-a="reset">♻️ Réinitialiser la partie…</button></section>';
+  h += '<button class="adminlink" data-a="logout">Quitter le mode animateur</button>';
+  return h;
+}
+
+function viewReveal(){
+  var rows = ranking(), n = rows.length;
+  var steps = revealSteps();
+  var step = Math.max(0, G.reveal);
+  var revealed = steps.slice(0, step);
+  var done = n > 0 && step >= steps.length;
+  var medals = ['🥇','🥈','🥉'];
+  function col(i, cls){
+    if(i >= n) return '<div class="pcol '+cls+'"><div class="pwho"></div><div class="pblock" style="opacity:.25">'+(i+1)+'</div></div>';
+    var r = rows[i], show = revealed.indexOf(i) >= 0;
+    return '<div class="pcol '+cls+'"><div class="pwho">'+(show
+      ? '<div class="'+(UI.justRevealed===i?'pop':'')+'"><div class="md">'+medals[i]+'</div><div class="n">'+esc(r.p.name)+'</div><div class="s">'+r.s.total+' pts</div></div>'
+      : '<div class="q">?</div>')+'</div><div class="pblock">'+(i+1)+'</div></div>';
+  }
+  var h = '<div class="reveal" data-a="revealNext"><canvas id="confetti"></canvas>'
+    + '<button class="rv-close" data-a="revealClose" aria-label="Fermer">✕</button>'
+    + '<h2 class="gold">La révélation</h2><div class="rv-sub">Le podium de la soirée</div>';
+  if(!n) return h + '<p class="rv-msg">Aucun joueur…</p></div>';
+  h += '<div class="podium">'+col(1,'p2')+col(0,'p1')+col(2,'p3')+'</div>';
+  if(done){
+    var w = rows[0];
+    var co = rows.filter(function(r){return r.rank===1;});
+    h += '<div class="winner '+(UI.justRevealed===0?'pop':'')+'"><div class="t">Grand gagnant de la soirée</div><div class="w gold">'
+      + esc(co.map(function(r){return r.p.name;}).join(' & '))+'</div>'
+      + (co.length>1?'<div class="mf">Ex æquo parfait !</div>':'')
+      + '<div class="mf">avec <b>'+w.s.total+' points</b></div>'
+      + (G.final[0]!==null?'<div class="mf">👑 Miss France 2027 : <b>'+esc(cName(G.final[0]))+'</b> · '+esc(cReg(G.final[0]))+'</div>':'')+'</div>';
+  } else {
+    var next = steps[step];
+    var lbl = next===2?'la 3e place':next===1?'la 2e place':'le grand gagnant';
+    h += '<div class="rv-msg">'+(isAdmin() ? '👆 Touchez l\'écran pour révéler '+lbl : '🥁 L\'animateur va révéler '+lbl+'…')+'</div>';
+  }
+  return h + '</div>';
+}
+
+function confirmHtml(){
+  var c = UI.confirm;
+  var h = '<div class="modal"><div class="box"><h2>'+c.title+'</h2><p>'+c.text+'</p>';
+  c.buttons.forEach(function(b,i){ h += '<button class="btn '+(b.cls||'')+'" data-a="confirmBtn" data-i="'+i+'">'+b.label+'</button>'; });
+  return h + '</div></div>';
+}
+function ask(title, text, buttons){
+  buttons.push({label:"Annuler", cls:"ghost", fn:function(){}});
+  UI.confirm = {title:title, text:text, buttons:buttons};
+  render();
+}
+
+/* ---------- Rendu ---------- */
+var app = document.getElementById("app");
+function render(){
+  UI.pendingRender = false;
+  var same = UI.view === UI.lastView;
+  var y = window.scrollY, h;
+  if(G === null && UI.view !== "error") UI.view = "loading";
+  switch(UI.view){
+    case "loading": h = viewLoading(); break;
+    case "error": h = viewError(); break;
+    case "r1": h = (ME && draft.r1) ? viewR1() : viewHome(); break;
+    case "r2": h = (ME && draft.r2) ? viewR2() : viewHome(); break;
+    case "board": h = viewBoard(); break;
+    case "detail": h = viewDetail(); break;
+    case "adminLogin": h = viewAdminLogin(); break;
+    case "admin": h = isAdmin() ? viewAdmin() : viewAdminLogin(); break;
+    case "reveal": h = viewReveal(); break;
+    default: UI.view = "home"; h = viewHome();
+  }
+  if(UI.confirm) h += confirmHtml();
+  app.innerHTML = h;
+  document.body.style.overflow = UI.view === "reveal" ? "hidden" : "";
+  window.scrollTo(0, same ? y : 0);
+  UI.lastView = UI.view;
+  if(UI.view === "reveal") Confetti.kick();
+}
+function go(view){ UI.view = view; render(); }
+
+function errToast(e){
+  if(e && e.code === "LOCKED"){ toast("Trop tard, la manche est verrouillée 🔒"); UI.view = "home"; refresh(); return; }
+  if(e && e.code === "BAD_CODE"){ ADMIN = ""; lsSet("mf27-admin", null); toast("Code animateur incorrect"); UI.view = "adminLogin"; render(); return; }
+  if(e && e.code === "NO_PLAYER"){ TOKEN = ""; lsSet("mf27-token", null); toast("Ton joueur n'existe plus, rejoins la partie"); UI.view = "home"; refresh(); return; }
+  toast((e && e.message && e.message !== "Failed to fetch") ? e.message : "Pas de connexion, réessaie 📡");
+}
+function adminOp(op, extra){
+  var b = Object.assign({action:"admin", code:ADMIN, op:op}, extra || {});
+  return post(b).catch(function(e){ errToast(e); throw e; });
+}
+function saveDraft(){ lsSet("mf27-draft", JSON.stringify(draft)); }
+
+/* ---------- Actions ---------- */
+var actions = {
+  retry: function(){ UI.view = "loading"; render(); refresh(); },
+  home: function(){ go("home"); },
+  board: function(){ go("board"); },
+  admin: function(){ UI.loginErr = false; go(isAdmin() ? "admin" : "adminLogin"); refresh(); },
+  logout: function(){ ADMIN = ""; lsSet("mf27-admin", null); go("home"); },
+  share: function(){ try{ navigator.share({title:"Pronos Miss France 2027", text:"Viens faire tes pronos Miss France 👑", url:location.origin+location.pathname}).catch(function(){}); }catch(e){} },
+  detail: function(el){ UI.pid = el.dataset.id; UI.from = UI.view === "board" ? "board" : "home"; go("detail"); },
+  switchPlayer: function(){
+    ask("Changer de joueur ?", "Ce téléphone ne sera plus relié à <b>"+esc(ME.name)+"</b>. Pour le récupérer plus tard, il faudra passer par l'animateur.", [{label:"Oui, changer", cls:"danger", fn:function(){
+      TOKEN = ""; lsSet("mf27-token", null); ME = null; draft = {r1:null, r2:null}; saveDraft(); refresh();
+    }}]);
+  },
+  editR1: function(){
+    if(!r1Open()) return toast("Manche 1 verrouillée 🔒");
+    var saved = lsJson("mf27-draft");
+    var base = (saved && saved.owner === ME.id && saved.r1) ? saved.r1 : ME.r1;
+    draft.r1 = {picks:(base.picks||[]).slice(), miss:base.miss===undefined?null:base.miss};
+    draft.owner = ME.id; go("r1");
+  },
+  editR2: function(){
+    if(!r2Open()) return toast("Manche 2 pas ouverte");
+    var saved = lsJson("mf27-draft");
+    var base = (saved && saved.owner === ME.id && saved.r2) ? saved.r2 : ME.r2;
+    draft.r2 = {rank:(base.rank||[null,null,null,null,null]).slice()};
+    while(draft.r2.rank.length < 5) draft.r2.rank.push(null);
+    draft.owner = ME.id; UI.slot = firstEmpty(draft.r2.rank); go("r2");
+  },
+  r1pick: function(el){
+    var d = draft.r1, id = +el.dataset.id, i = d.picks.indexOf(id);
+    if(i >= 0){ d.picks.splice(i,1); if(d.miss === id) d.miss = null; }
+    else if(d.picks.length >= 12){ toast("Déjà 12 ! Retire une candidate d'abord"); return; }
+    else { d.picks.push(id); if(d.picks.length === 12) toast("12/12 ✨ Choisis maintenant ta Miss France ↓"); }
+    saveDraft(); render();
+  },
+  r1miss: function(el){
+    var d = draft.r1, id = +el.dataset.id;
+    d.miss = (d.miss === id) ? null : id; saveDraft(); render();
+  },
+  slot: function(el){
+    var r = draft.r2.rank, i = +el.dataset.i;
+    if(r[i] !== null) r[i] = null;
+    UI.slot = i; saveDraft(); render();
+  },
+  r2pick: function(el){
+    var r = draft.r2.rank, id = +el.dataset.id, pos = r.indexOf(id);
+    if(pos >= 0){ r[pos] = null; UI.slot = pos; saveDraft(); return render(); }
+    var target = (UI.slot >= 0 && UI.slot <= 4 && r[UI.slot] === null) ? UI.slot : firstEmpty(r);
+    if(target < 0){ toast("Ton top 5 est complet. Touche une place pour la vider."); return; }
+    r[target] = id; UI.slot = firstEmpty(r); saveDraft(); render();
+  },
+  validate: function(){
+    if(UI.busy) return;
+    var body;
+    if(UI.view === "r1"){ if(!r1Complete(draft.r1)) return; body = {action:"r1", picks:draft.r1.picks, miss:draft.r1.miss}; }
+    else { if(!r2Complete(draft.r2)) return; body = {action:"r2", rank:draft.r2.rank}; }
+    UI.busy = true; render();
+    post(body).then(function(){
+      UI.busy = false; lsSet("mf27-draft", null); toast("Pronos enregistrés ✓"); go("home");
+    }).catch(function(e){ UI.busy = false; render(); errToast(e); });
+  },
+  lock1: function(){
+    var miss = PL.filter(function(p){return !p.r1done;});
+    var doIt = function(){ adminOp("lock1").then(function(){ toast("Manche 1 verrouillée 🔒"); }); };
+    if(miss.length) ask("Verrouiller ?", esc(miss.map(function(p){return p.name;}).join(", "))+(miss.length>1?" n'ont pas":" n'a pas")+" validé la manche 1 (0 point pour cette manche). Verrouiller quand même ?", [{label:"🔒 Verrouiller", fn:doIt}]);
+    else doIt();
+  },
+  unlock1: function(){ ask("Déverrouiller la manche 1 ?", "Les joueurs pourront à nouveau modifier leurs pronos de manche 1.", [{label:"🔓 Déverrouiller", fn:function(){ adminOp("unlock1"); }}]); },
+  lock2: function(){
+    var miss = PL.filter(function(p){return !p.r2done;});
+    var doIt = function(){ adminOp("lock2").then(function(){ toast("Manche 2 verrouillée 🔒"); }); };
+    if(miss.length) ask("Verrouiller ?", esc(miss.map(function(p){return p.name;}).join(", "))+(miss.length>1?" n'ont pas":" n'a pas")+" validé la manche 2 (0 point pour cette manche). Verrouiller quand même ?", [{label:"🔒 Verrouiller", fn:doIt}]);
+    else doIt();
+  },
+  unlock2: function(){ ask("Déverrouiller la manche 2 ?", "Les joueurs pourront à nouveau modifier leur top 5.", [{label:"🔓 Déverrouiller", fn:function(){ adminOp("unlock2"); }}]); },
+  t12: function(el){
+    if(!G.r1Locked) return;
+    var id = +el.dataset.id, t = G.top12.slice(), i = t.indexOf(id);
+    if(i >= 0) t.splice(i,1);
+    else if(t.length >= 12){ toast("Déjà 12 cochées"); return; }
+    else t.push(id);
+    G.top12 = t; render();                       // affichage immédiat
+    adminOp("top12", {top12:t}).then(function(){ if(t.length === 12 && !G.r2Locked) toast("Top 12 complet ✓ La manche 2 est ouverte !"); }).catch(function(){ refresh(); });
+  },
+  startReveal: function(){ UI.revealDismissed = false; adminOp("reveal", {step:0}).then(function(){ go("reveal"); }); },
+  stopReveal: function(){ adminOp("reveal", {step:-1}); },
+  openReveal: function(){ UI.revealDismissed = false; go("reveal"); },
+  revealNext: function(){
+    if(!isAdmin()) return;
+    var steps = revealSteps();
+    if(G.reveal >= steps.length){ Confetti.burst(); return; }
+    var nextStep = G.reveal + 1;
+    adminOp("reveal", {step:nextStep});
+  },
+  revealClose: function(){ UI.revealDismissed = true; Confetti.stop(); go(isAdmin() ? "admin" : "home"); },
+  delPlayer: function(el){
+    var p = player(el.dataset.id); if(!p) return;
+    ask("Supprimer "+esc(p.name)+" ?", "Ses pronos seront définitivement effacés.", [{label:"Supprimer", cls:"danger", fn:function(){ adminOp("delPlayer", {id:p.id}); }}]);
+  },
+  claim: function(el){
+    var p = player(el.dataset.id); if(!p) return;
+    ask("Relier "+esc(p.name)+" à ce téléphone ?", "Ce téléphone deviendra celui de <b>"+esc(p.name)+"</b>"+(ME && ME.id!==p.id?" (et ne sera plus celui de "+esc(ME.name)+")":"")+".", [{label:"Oui", fn:function(){
+      adminOp("claim", {id:p.id}).then(function(d){ if(d.token){ TOKEN = d.token; lsSet("mf27-token", TOKEN); refresh(); toast("Ce téléphone est celui de "+p.name+" ✓"); } });
+    }}]);
+  },
+  reset: function(){
+    ask("Réinitialiser la partie ?", "Cette action est définitive, pour tous les téléphones.", [
+      {label:"Effacer pronos et résultats<br><small style='font-weight:600'>(garder les joueurs)</small>", cls:"danger", fn:function(){ adminOp("reset", {keepPlayers:true}).then(function(){ toast("Partie réinitialisée"); }); }},
+      {label:"Tout effacer (joueurs compris)", cls:"danger", fn:function(){ adminOp("reset", {keepPlayers:false}).then(function(){ toast("Tout a été effacé"); }); }}
+    ]);
+  },
+  confirmBtn: function(el){
+    var c = UI.confirm; if(!c) return;
+    var b = c.buttons[+el.dataset.i];
+    UI.confirm = null; render();
+    if(b && b.fn) b.fn();
+  },
+  none: function(){}
+};
+
+document.addEventListener("click", function(e){
+  wake();
+  var el = e.target.closest("[data-a]");
+  if(UI.confirm){
+    if(el && el.dataset.a === "confirmBtn"){ e.preventDefault(); actions.confirmBtn(el); }
+    else if(e.target.classList && e.target.classList.contains("modal")){ UI.confirm = null; render(); }
+    return;
+  }
+  if(!el || el.tagName === "SELECT") return;
+  var fn = actions[el.dataset.a];
+  if(fn){ e.preventDefault(); e.stopPropagation(); fn(el); }
+});
+document.addEventListener("submit", function(e){
+  e.preventDefault();
+  var f = e.target;
+  if(f.id === "joinForm"){
+    var inp = document.getElementById("newName");
+    var name = (inp.value || "").trim().replace(/\s+/g," ").slice(0,20);
+    if(!name){ toast("Écris ton prénom 🙂"); inp.focus(); return; }
+    inp.blur();
+    api({action:"join", name:name}).then(function(d){
+      TOKEN = d.token; lsSet("mf27-token", TOKEN); apply(d); toast("Bienvenue "+name+" ✨"); go("home");
+    }).catch(function(e){ errToast(e); });
+  } else if(f.id === "loginForm"){
+    var v = (document.getElementById("code").value || "").trim().toUpperCase();
+    document.getElementById("code").blur();
+    api({action:"admin", code:v, op:"check", token:TOKEN}).then(function(d){
+      apply(d); ADMIN = v; lsSet("mf27-admin", v); UI.loginErr = false; go("admin");
+    }).catch(function(e){
+      if(e.code === "BAD_CODE"){ UI.loginErr = true; render(); } else errToast(e);
+    });
+  }
+});
+document.addEventListener("change", function(e){
+  var el = e.target;
+  if(el.matches && el.matches('select[data-a="final"]')){
+    if(!G.r2Locked) return;
+    var i = +el.dataset.i, v = el.value === "" ? null : +el.value;
+    var f = G.final.slice();
+    if(v !== null){ for(var k=0;k<5;k++) if(k!==i && f[k]===v) f[k] = null; }
+    f[i] = v;
+    el.blur();
+    adminOp("final", {final:f}).then(function(){ if(finalComplete()) toast("Classement final complet 👑"); render(); }).catch(function(){ refresh(); });
+  }
+});
+
+/* ---------- Confettis ---------- */
+var Confetti = (function(){
+  var parts = [], raf = null, emitUntil = 0, pending = null;
+  var colors = ["#f1cf74","#fff3c9","#c99a3a","#ffffff","#3b5bdb","#8fa8ff","#ffd970"];
+  function canvas(){ return document.getElementById("confetti"); }
+  function add(count, fromTop){
+    var c = canvas(); if(!c) return;
+    var W = c.clientWidth, H = c.clientHeight;
+    for(var i=0;i<count;i++){
+      parts.push({
+        x: fromTop ? Math.random()*W : W/2 + (Math.random()-.5)*80,
+        y: fromTop ? -20 - Math.random()*H*.3 : H*.55,
+        vx: fromTop ? (Math.random()-.5)*2 : (Math.random()-.5)*14,
+        vy: fromTop ? 2 + Math.random()*3 : -8 - Math.random()*9,
+        w: 6 + Math.random()*7, h: 8 + Math.random()*10,
+        r: Math.random()*Math.PI, vr: (Math.random()-.5)*.3,
+        c: colors[(Math.random()*colors.length)|0], star: Math.random() < .18, life: 0
+      });
+    }
+  }
+  function loop(){
+    var c = canvas();
+    if(!c){ parts = []; raf = null; return; }
+    var dpr = window.devicePixelRatio || 1, W = c.clientWidth, H = c.clientHeight;
+    if(c.width !== W*dpr || c.height !== H*dpr){ c.width = W*dpr; c.height = H*dpr; }
+    var ctx = c.getContext("2d");
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    if(Date.now() < emitUntil) add(5, true);
+    for(var i=parts.length-1;i>=0;i--){
+      var p = parts[i];
+      p.vy += .18; p.vx *= .99; p.vy = Math.min(p.vy, 6);
+      p.x += p.vx + Math.sin(p.life/12)*.6; p.y += p.vy; p.r += p.vr; p.life++;
+      if(p.y > H + 30){ parts.splice(i,1); continue; }
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+      if(p.star){
+        ctx.beginPath();
+        for(var k=0;k<5;k++){ var a = k*4*Math.PI/5 - Math.PI/2; ctx.lineTo(Math.cos(a)*p.w*.8, Math.sin(a)*p.w*.8); }
+        ctx.closePath(); ctx.fill();
+      } else { ctx.scale(1, Math.cos(p.life/8)); ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); }
+      ctx.restore();
+    }
+    if(parts.length || Date.now() < emitUntil) raf = requestAnimationFrame(loop); else raf = null;
+  }
+  function run(){ if(!raf) raf = requestAnimationFrame(loop); }
+  var api = {
+    start: function(){ add(160,false); emitUntil = Date.now() + 5000; run(); },
+    small: function(){ add(50,false); run(); },
+    burst: function(){ add(120,false); emitUntil = Math.max(emitUntil, Date.now()+1500); run(); },
+    stop: function(){ parts = []; emitUntil = 0; pending = null; if(raf) cancelAnimationFrame(raf); raf = null; },
+    startSoon: function(){ pending = "start"; },
+    smallSoon: function(){ pending = "small"; },
+    kick: function(){ // appelé après chaque rendu de la révélation (le canvas vient d'être recréé)
+      if(pending){ var p = pending; pending = null; api[p](); }
+      else if(parts.length || Date.now() < emitUntil) run();
+    }
+  };
+  return api;
+})();
+
+/* ---------- Écran toujours allumé ---------- */
+var wakeLock = null;
+function wake(){
+  try{
+    if(!wakeLock && navigator.wakeLock && document.visibilityState === "visible"){
+      navigator.wakeLock.request("screen").then(function(l){ wakeLock = l; l.addEventListener("release", function(){ wakeLock = null; }); }).catch(function(){});
+    }
+  }catch(e){}
+}
+
+/* ---------- Horloge ---------- */
+setInterval(function(){
+  var c = document.getElementById("clock"); if(c) c.textContent = hhmm();
+  var r = document.getElementById("remind"); if(r) r.classList.toggle("hot", isHot());
+}, 15000);
+
+render();
+refresh();
+})();
+
+</script>
+</body>
+</html>
